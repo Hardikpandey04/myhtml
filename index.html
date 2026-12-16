@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oxra Consulting | Strategic consulting for founder-led firms</title>
-<meta name="claude:search" content="One-page website for a strategic consulting firm that helps founder-led firms stop routing every decision through the founder. Gold on white with a ribbon mark, covering the problem, a four-pillar framework, a phased approach, a case study, US and India pricing tabs, an FAQ and an enquiry form. Similar to a boutique consultancy landing page.">
+<meta name="claude:search" content="One-page website for a strategic consulting firm that helps founder-led firms stop routing every decision through the founder. Gold on white with a ribbon mark, covering the problem, a four-pillar framework, a phased approach, a case study, pricing shown for the visitor's region, an FAQ and an enquiry form. Similar to a boutique consultancy landing page.">
 <meta name="description" content="Oxra Consulting builds operating systems for established, founder-led firms so the business runs without routing every decision through the founder.">
 <meta property="og:title" content="Oxra Consulting">
 <meta property="og:description" content="Operating systems for established firms that have outgrown their founder as the bottleneck.">
@@ -148,9 +148,6 @@ nav .wrap{display:flex;align-items:center;gap:24px;padding:14px max(5vw,16px);fl
 @media(max-width:420px){.also{grid-template-columns:minmax(0,1fr)}}
 
 /* plans */
-.tabs{display:inline-flex;gap:4px;margin-top:28px;padding:4px;border:1px solid var(--line);border-radius:999px;background:#fff}
-.tabs button{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:transparent;color:var(--mute);font:500 15px Inter,sans-serif;cursor:pointer}
-.tabs button[aria-selected="true"]{background:var(--grad);color:#1c1512;font-weight:600}
 .mkt{margin-top:32px}
 .mkt[hidden]{display:none}
 .mkt-note{color:var(--mute);font-size:15px;border-bottom:1px solid var(--goldd);padding-bottom:12px}
@@ -382,14 +379,9 @@ footer nav a:hover{color:var(--ink)}
   <div class="wrap rv">
     <p class="kick">Plans</p>
     <h2>Three ways to start, priced for your market</h2>
-    <p class="lead" style="margin-top:18px">Separate plans for firms in the United States and in India. Each plan builds on the one before it.</p>
-    <div class="tabs" role="tablist" aria-label="Choose your market">
-      <button role="tab" id="tab-us" aria-controls="plans-us" aria-selected="true">United States (USD)</button>
-      <button role="tab" id="tab-india" aria-controls="plans-india" aria-selected="false" tabindex="-1">India (INR)</button>
-    </div>
-
-    <div class="mkt" id="plans-us" role="tabpanel" aria-labelledby="tab-us">
-      <p class="mkt-note">Billed monthly in USD. Delivered remotely, with weekly reviews held in your working hours.</p>
+    <p class="lead" style="margin-top:18px">Each plan builds on the one before it. Prices shown are for your region.</p>
+    <div class="mkt" id="plans-intl">
+      <p class="mkt-note"><b>International pricing.</b> Billed monthly in USD. Delivered remotely, with weekly reviews held in your working hours.</p>
       <div class="plans">
         <div class="plan">
           <h4>Founder Bottleneck Diagnostic</h4>
@@ -413,11 +405,11 @@ footer nav a:hover{color:var(--ink)}
           <a class="btn" href="#contact" data-plan="Founder Independence Program (US)">Discuss this plan</a>
         </div>
       </div>
-      <p class="found">Founding-client rate available for a limited time to our first US clients.</p>
+      <p class="found">Founding-client rate available for a limited time to our first international clients.</p>
     </div>
 
-    <div class="mkt" id="plans-india" role="tabpanel" aria-labelledby="tab-india" hidden>
-      <p class="mkt-note">Prices exclude GST. Remote delivery, with in-person sessions when needed.</p>
+    <div class="mkt" id="plans-india" hidden>
+      <p class="mkt-note"><b>Pricing for India.</b> Prices exclude GST. Remote delivery, with in-person sessions when needed.</p>
       <div class="plans">
         <div class="plan">
           <h4>Founder Bottleneck Diagnostic</h4>
@@ -544,20 +536,19 @@ const menu=document.querySelector('.menu'),links=document.getElementById('links'
 menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o);menu.setAttribute('aria-label',o?'Close menu':'Open menu')});
 links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
 
-// plan tabs
-const tabs=[...document.querySelectorAll('[role=tab]')];
-function pick(t){tabs.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on});}
-tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];pick(n);n.focus()}})});
-if(location.hash==='#plans-india'){pick(document.getElementById('tab-india'));document.getElementById('plans').scrollIntoView()}
-// default to India for visitors on an Indian timezone
-else if((Intl.DateTimeFormat().resolvedOptions().timeZone||'').startsWith('Asia/Kolkata')||(Intl.DateTimeFormat().resolvedOptions().timeZone||'')==='Asia/Calcutta'){pick(document.getElementById('tab-india'))}
+// show one region's pricing: India for visitors on Indian time, international for everyone else
+const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+const inIndia=tz==='Asia/Kolkata'||tz==='Asia/Calcutta';
+document.getElementById('plans-india').hidden=!inIndia;
+document.getElementById('plans-intl').hidden=inIndia;
+if(inIndia)document.getElementById('enquiry').market.value='India';
 
 // "Discuss this plan" pre-fills the form
 const planSel=document.getElementById('plan'),form=document.getElementById('enquiry');
 document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{
   const p=a.dataset.plan,base=p.replace(/ \(.*\)$/,'');
   [...planSel.options].forEach(o=>{if(o.text===base)planSel.value=o.text});
-  form.market.value=p.includes('India')?'India':'United States';
+  form.market.value=p.includes('India')?'India':form.market.value==='India'?'United States':form.market.value;
 }));
 
 // form -> mailto
