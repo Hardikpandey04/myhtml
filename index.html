@@ -4,14 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oxra Consulting | Strategic consulting for founder-led firms</title>
-<meta name="claude:search" content="One-page website for a strategic consulting firm that helps founder-led firms stop routing every decision through the founder. Gold on white with a ribbon mark, covering the problem, a four-pillar framework, a phased approach, a case study, pricing shown for the visitor's region, an FAQ and an enquiry form. Similar to a boutique consultancy landing page.">
+<meta name="claude:search" content="One-page website for a strategic consulting firm that helps founder-led firms stop routing every decision through the founder. Gold on white with a ribbon mark, covering the problem, a four-pillar framework, a case study, pricing shown for the visitor region, an FAQ and an enquiry form. Similar to a boutique consultancy landing page.">
 <meta name="description" content="Oxra Consulting builds operating systems for established, founder-led firms so the business runs without routing every decision through the founder.">
 <meta property="og:title" content="Oxra Consulting">
 <meta property="og:description" content="Operating systems for established firms that have outgrown their founder as the bottleneck.">
-<meta property="og:image" content="assets/oxra-logo.png">
+<meta property="og:image" content="https://oxraconsulting.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://oxraconsulting.com/">
+<meta property="og:site_name" content="Oxra Consulting">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://oxraconsulting.com/">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#b8873a">
-<link rel="icon" type="image/png" href="assets/oxra-mark.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cinzel:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -217,6 +225,7 @@ footer nav{position:static;background:none;border:0;backdrop-filter:none;display
 footer nav a{color:var(--mute);text-decoration:none}
 footer nav a:hover{color:var(--ink)}
 </style>
+<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -389,17 +398,18 @@ footer nav a:hover{color:var(--ink)}
         </div>
         <div class="plan">
           <h4>Operating System Build</h4>
-          <p class="price">$3,500</p>
+          <p class="price">From $3,500</p>
           <p class="term">per month · 6 months</p>
           <ul><li>Everything in Founder Bottleneck Diagnostic</li><li>SOPs for your core processes</li><li>Delegation of authority with maker-checker controls</li><li>Written KRAs for key roles</li><li>Weekly review with agenda and written minutes</li></ul>
           <a class="btn ghost" href="#contact" data-plan="Operating System Build (US)">Discuss this plan</a>
         </div>
         <div class="plan top">
           <p class="badge">All four pillars</p><h4>Founder Independence Program</h4>
-          <p class="price">$5,500</p>
-          <p class="term">per month · 12 months</p>
+          <p class="price">Let's discuss</p>
+          <p class="term">Yearly plan · 12 months</p>
           <ul><li>Everything in Operating System Build</li><li>Leadership bandwidth: a coordinator role and a structured hiring path</li><li>Brand and credibility: website, company email domain and positioning</li><li>Sales structure: offer, rate and PO templates, pipeline tracking</li></ul>
-          <a class="btn" href="#contact" data-plan="Founder Independence Program (US)">Discuss this plan</a>
+          <p class="credit">Ask us about our 12-month plan and we'll walk you through the scope and pricing on a call.</p>
+          <a class="btn" href="#contact" data-plan="Founder Independence Program (US)">Ask about this plan</a>
         </div>
       </div>
       <p class="found">Launch pricing for our first international clients.</p>
@@ -418,17 +428,19 @@ footer nav a:hover{color:var(--ink)}
         </div>
         <div class="plan">
           <h4>Operating System Build</h4>
-          <p class="price">₹1,00,000</p>
-          <p class="term">per month · 6 months</p>
+          <p class="price">Custom quote</p>
+          <p class="term">6 months</p>
           <ul><li>Everything in Founder Bottleneck Diagnostic</li><li>SOPs for your core processes</li><li>Delegation of authority with maker-checker controls</li><li>Written KRAs for key roles</li><li>Weekly review with agenda and written minutes</li></ul>
+          <p class="credit">Priced after the Diagnostic, based on your team size and scope.</p>
           <a class="btn ghost" href="#contact" data-plan="Operating System Build (India)">Discuss this plan</a>
         </div>
         <div class="plan top">
           <p class="badge">All four pillars</p><h4>Founder Independence Program</h4>
-          <p class="price">₹1,75,000</p>
-          <p class="term">per month · 12 months</p>
+          <p class="price">Let's discuss</p>
+          <p class="term">Yearly plan · 12 months</p>
           <ul><li>Everything in Operating System Build</li><li>Leadership bandwidth: a coordinator role and a structured hiring path</li><li>Brand and credibility: website, company email domain and positioning</li><li>Sales structure: offer, rate and PO templates, pipeline tracking</li></ul>
-          <a class="btn" href="#contact" data-plan="Founder Independence Program (India)">Discuss this plan</a>
+          <p class="credit">Ask us about our 12-month plan and we'll walk you through the scope and pricing on a call.</p>
+          <a class="btn" href="#contact" data-plan="Founder Independence Program (India)">Ask about this plan</a>
         </div>
       </div>
     </div>
@@ -541,11 +553,20 @@ document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',(
   form.market.value=p.includes('India')?'India':form.market.value==='India'?'United States':form.market.value;
 }));
 
-// form -> mailto
-form.addEventListener('submit',e=>{
+// form: posts to FORM_ENDPOINT when one is set (e.g. a Formspree form URL), otherwise opens the visitor's email app
+const FORM_ENDPOINT='';
+form.addEventListener('submit',async e=>{
   e.preventDefault();
   const f=form,msg=document.getElementById('formmsg');
   if(!f.name.value.trim()||!f.email.checkValidity()||!f.email.value){msg.textContent='Please add your name and a valid email.';msg.style.color='#a3361f';return}
+  if(FORM_ENDPOINT){
+    msg.style.color='';msg.textContent='Sending…';
+    try{
+      const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)});
+      if(!r.ok)throw 0;
+      f.reset();msg.textContent='Thank you. We will reply within two working days.';return;
+    }catch(_){msg.style.color='#a3361f';msg.textContent='That did not send. Please write to hello@oxraconsulting.com.';return}
+  }
   const body=`Name: ${f.name.value}\nEmail: ${f.email.value}\nCompany: ${f.company.value}\nMarket: ${f.market.value}\nPlan: ${f.plan.value}\n\n${f.message.value}`;
   location.href='mailto:hello@oxraconsulting.com?subject='+encodeURIComponent('Diagnostic enquiry: '+(f.company.value||f.name.value))+'&body='+encodeURIComponent(body);
   msg.style.color='';msg.textContent='Your email app should open now. If it does not, write to hello@oxraconsulting.com.';
